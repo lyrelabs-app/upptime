@@ -1,0 +1,4 @@
+[
+    {"slug":"texlyre","name":"TeXlyre","path":"/texlyre/"},
+    {"slug":"texlive2026","name":"BusyTeX packages (TeX Live 2026)","server":"texlive2026","path":"/26/article.cls","method":"HEAD","maxResponseTime":10000}
+]

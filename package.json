@@ -1,0 +1,18 @@
+{
+    "name": "@lyrelabs/upptime",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "build": "node scripts/config.mjs",
+        "test": "node scripts/config.mjs --check",
+        "lint": "npm test",
+        "test:local": "node scripts/local.mjs"
+    },
+    "dependencies": {
+        "yaml": "^2.9.1"
+    }
+}

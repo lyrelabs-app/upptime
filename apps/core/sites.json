@@ -1,0 +1,5 @@
+[
+    {"slug":"ywebrtc","name":"WebRTC signaling","server":"ywebrtc","path":"/healthz"},
+    {"slug":"ywebsocket","name":"Yjs WebSocket relay","server":"ywebsocket","path":"/healthz"},
+    {"slug":"proxy","name":"Repository proxy","server":"proxy","path":"/healthz"}
+]
