@@ -47,7 +47,7 @@ jobs:
           command: "site"
         env:
           GH_PAT: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site/status-page/__sapper__/export/
       - uses: actions/deploy-pages@v4
