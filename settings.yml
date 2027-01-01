@@ -6,13 +6,13 @@ status-website:
   name: LyreLabs Status
   introTitle: LyreLabs service status
   introMessage: Availability and response times for LyreLabs workspaces and shared servers.
-  logoUrl: https://lyrelabs-app.github.io/lyrelabs/assets/favicon.svg
-  favicon: https://lyrelabs-app.github.io/lyrelabs/assets/favicon.svg
+  logoUrl: https://lyrelabs.app/lyrelabs/assets/favicon.svg
+  favicon: https://lyrelabs.app/lyrelabs/assets/favicon.svg
   navbar:
     - title: Status
       href: /
     - title: LyreLabs
-      href: https://lyrelabs-app.github.io/
+      href: https://lyrelabs.app/
     - title: GitHub
       href: https://github.com/lyrelabs-app
 delay: 2000

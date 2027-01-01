@@ -1,5 +1,5 @@
 [
-    {"slug":"ywebrtc","name":"WebRTC signaling","server":"ywebrtc","path":"/healthz"},
-    {"slug":"ywebsocket","name":"Yjs WebSocket relay","server":"ywebsocket","path":"/healthz"},
-    {"slug":"proxy","name":"Repository proxy","server":"proxy","path":"/healthz"}
+    {"slug":"ywebrtc","name":"WebRTC signaling","server":"ywebrtc","path":"/healthz","live":{"url":"https://ywebrtc.texlyre.org/","contains":"Y-WebRTC Signaling Server"}},
+    {"slug":"ywebsocket","name":"Yjs WebSocket relay","server":"ywebsocket","path":"/healthz","live":false},
+    {"slug":"proxy","name":"Repository proxy","server":"proxy","path":"/healthz","live":{"url":"https://proxy.texlyre.org/","expectedStatusCodes":[400],"contains":"Missing url parameter"}}
 ]

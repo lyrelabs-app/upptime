@@ -7,13 +7,13 @@ status-website:
   name: LyreLabs Status
   introTitle: LyreLabs service status
   introMessage: Availability and response times for LyreLabs workspaces and shared servers.
-  logoUrl: https://lyrelabs-app.github.io/lyrelabs/assets/favicon.svg
-  favicon: https://lyrelabs-app.github.io/lyrelabs/assets/favicon.svg
+  logoUrl: https://lyrelabs.app/lyrelabs/assets/favicon.svg
+  favicon: https://lyrelabs.app/lyrelabs/assets/favicon.svg
   navbar:
     - title: Status
       href: /
     - title: LyreLabs
-      href: https://lyrelabs-app.github.io/
+      href: https://lyrelabs.app/
     - title: GitHub
       href: https://github.com/lyrelabs-app
 delay: 2000
@@ -33,52 +33,45 @@ commitMessages:
 sites:
   - name: WebRTC signaling
     slug: ywebrtc
-    url: https://ywebrtc.lyrelabs.app/healthz
+    url: https://ywebrtc.texlyre.org/
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
-    __dangerous__body_down_if_text_missing: '"ywebrtc"'
-  - name: Yjs WebSocket relay
-    slug: ywebsocket
-    url: https://ywebsocket.lyrelabs.app/healthz
-    expectedStatusCodes:
-      - 200
-    maxResponseTime: 5000
-    __dangerous__body_down_if_text_missing: '"ywebsocket"'
+    __dangerous__body_down_if_text_missing: Y-WebRTC Signaling Server
   - name: Repository proxy
     slug: proxy
-    url: https://proxy.lyrelabs.app/healthz
+    url: https://proxy.texlyre.org/
     expectedStatusCodes:
-      - 200
+      - 400
     maxResponseTime: 5000
-    __dangerous__body_down_if_text_missing: '"proxy"'
+    __dangerous__body_down_if_text_missing: Missing url parameter
   - name: LyreLabs home
     slug: home
-    url: https://lyrelabs-app.github.io/
+    url: https://lyrelabs.app/
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
   - name: LyreLabs workspace
     slug: lyrelabs
-    url: https://lyrelabs-app.github.io/lyrelabs/
+    url: https://lyrelabs.app/lyrelabs/
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
   - name: Chelys recipe registry
     slug: chelys-recipes
-    url: https://lyrelabs-app.github.io/chelys-recipes/api/recipes.json
+    url: https://texlyre.github.io/chelys-recipes/api/recipes.json
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
   - name: TeXlyre
     slug: texlyre
-    url: https://lyrelabs-app.github.io/texlyre/
+    url: https://lyrelabs.app/texlyre/
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
   - name: BusyTeX packages (TeX Live 2026)
     slug: texlive2026
-    url: https://texlive2026.lyrelabs.app/26/article.cls
+    url: https://texlive2026.texlyre.org/26/article.cls
     method: HEAD
     expectedStatusCodes:
       - 200

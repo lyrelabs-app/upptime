@@ -1,5 +1,5 @@
 [
     {"slug":"home","name":"LyreLabs home","path":"/"},
     {"slug":"lyrelabs","name":"LyreLabs workspace","path":"/lyrelabs/"},
-    {"slug":"chelys-recipes","name":"Chelys recipe registry","path":"/chelys-recipes/api/recipes.json"}
+    {"slug":"chelys-recipes","name":"Chelys recipe registry","path":"/chelys-recipes/api/recipes.json","live":{"url":"https://texlyre.github.io/chelys-recipes/api/recipes.json"}}
 ]

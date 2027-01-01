@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { parse, stringify } from 'yaml';
 
-const pages = process.env.PAGES_URL || 'https://lyrelabs-app.github.io';
+const deployed = !process.env.PAGES_URL && !process.env.BASE_DOMAIN;
+const pages = process.env.PAGES_URL || 'https://lyrelabs.app';
 const domain = process.env.BASE_DOMAIN || 'lyrelabs.app';
 const settings = parse(await readFile('settings.yml', 'utf8'));
 const sites = [];
@@ -11,17 +12,20 @@ const slugs = new Set();
 
 for (const app of (await readdir('apps')).sort()) {
     const list = JSON.parse(await readFile('apps/' + app + '/sites.json', 'utf8'));
-    for (const {name, slug, server, path, method, maxResponseTime = 5000} of list) {
+    for (const {name, slug, server, path, method, live, maxResponseTime = 5000} of list) {
+        if (deployed && live === false) continue;
+        const target = deployed ? live : undefined;
         assert(name && /^[a-z0-9-]+$/.test(slug) && !slugs.has(slug), slug);
         slugs.add(slug);
         assert(/^\/(?!\/)/.test(path) && (!method || method === 'HEAD'));
         const base = server ? 'https://' + server + '.' + domain : pages;
-        const url = new URL(path, base);
+        const url = new URL(target?.url ?? path, base);
         assert.equal(url.protocol, 'https:');
-        assert.equal(url.origin, new URL(base).origin);
+        if (!target) assert.equal(url.origin, new URL(base).origin);
+        const contains = target ? target.contains : path === '/healthz' && JSON.stringify(server);
         sites.push({
-            name, slug, url: url.href, method, expectedStatusCodes: [200], maxResponseTime,
-            ...(path === '/healthz' && {__dangerous__body_down_if_text_missing: JSON.stringify(server)})
+            name, slug, url: url.href, method, expectedStatusCodes: target?.expectedStatusCodes ?? [200], maxResponseTime,
+            ...(contains && {__dangerous__body_down_if_text_missing: contains})
         });
     }
 }
