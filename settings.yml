@@ -10,7 +10,7 @@ status-website:
   favicon: https://lyrelabs.app/lyrelabs/assets/favicon.svg
   navbar:
     - title: Status
-      href: /
+      href: /upptime/
     - title: LyreLabs
       href: https://lyrelabs.app/
     - title: GitHub

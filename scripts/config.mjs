@@ -24,7 +24,9 @@ for (const app of (await readdir('apps')).sort()) {
         if (!target) assert.equal(url.origin, new URL(base).origin);
         const contains = target ? target.contains : path === '/healthz' && JSON.stringify(server);
         sites.push({
-            name, slug, url: url.href, method, expectedStatusCodes: target?.expectedStatusCodes ?? [200], maxResponseTime,
+            name, slug, url: url.href, method,
+            icon: new URL((app === 'core' ? 'lyrelabs' : app) + '/assets/favicon.svg', pages + '/').href,
+            expectedStatusCodes: target?.expectedStatusCodes ?? [200], maxResponseTime,
             ...(contains && {__dangerous__body_down_if_text_missing: contains})
         });
     }

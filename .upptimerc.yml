@@ -11,7 +11,7 @@ status-website:
   favicon: https://lyrelabs.app/lyrelabs/assets/favicon.svg
   navbar:
     - title: Status
-      href: /
+      href: /upptime/
     - title: LyreLabs
       href: https://lyrelabs.app/
     - title: GitHub
@@ -34,6 +34,7 @@ sites:
   - name: WebRTC signaling
     slug: ywebrtc
     url: https://ywebrtc.texlyre.org/
+    icon: https://lyrelabs.app/lyrelabs/assets/favicon.svg
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
@@ -41,6 +42,7 @@ sites:
   - name: Repository proxy
     slug: proxy
     url: https://proxy.texlyre.org/
+    icon: https://lyrelabs.app/lyrelabs/assets/favicon.svg
     expectedStatusCodes:
       - 400
     maxResponseTime: 5000
@@ -48,24 +50,28 @@ sites:
   - name: LyreLabs home
     slug: home
     url: https://lyrelabs.app/
+    icon: https://lyrelabs.app/lyrelabs/assets/favicon.svg
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
   - name: LyreLabs workspace
     slug: lyrelabs
     url: https://lyrelabs.app/lyrelabs/
+    icon: https://lyrelabs.app/lyrelabs/assets/favicon.svg
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
   - name: Chelys recipe registry
     slug: chelys-recipes
     url: https://texlyre.github.io/chelys-recipes/api/recipes.json
+    icon: https://lyrelabs.app/lyrelabs/assets/favicon.svg
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
   - name: TeXlyre
     slug: texlyre
     url: https://lyrelabs.app/texlyre/
+    icon: https://lyrelabs.app/texlyre/assets/favicon.svg
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
@@ -73,6 +79,7 @@ sites:
     slug: texlive2026
     url: https://texlive2026.texlyre.org/26/article.cls
     method: HEAD
+    icon: https://lyrelabs.app/texlyre/assets/favicon.svg
     expectedStatusCodes:
       - 200
     maxResponseTime: 10000
