@@ -8,7 +8,7 @@ Upptime adds the first summary after a monitoring run.
 
 ## Configure monitoring
 
-Each directory under `apps` contains a list of checks. Core owns the shared servers. LyreLabs owns the public site, workspace and recipe registry. TeXlyre owns its workspace and package lookup. The package check uses HEAD to verify that the mounted tree contains the article class.
+Each directory under `apps` contains a list of checks. The Core checks cover shared servers. The LyreLabs checks cover the public site, workspace and recipe registry. The TeXlyre checks cover its workspace and package lookup. The package check uses HEAD to verify that the mounted tree contains the article class.
 
 Run `npm ci` with Node.js 24, then `npm run build` and `npm test`. Commit the generated Upptime configuration with changes to the site lists or schedules. The workflows read that file directly.
 
